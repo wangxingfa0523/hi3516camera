@@ -36,7 +36,14 @@ flowchart LR
     VPSS --> VENC["VENC · H.265 编码"]
     Panel["Image 调参面板"] -->|读写 Pipe 0 属性| VI
 ```
-
+```mermaid
+flowchart LR
+    Camera["GC2053"] -->|MIPI| VI["VI / ISP · 采集与图像处理"]
+    VI -->|在线模式| VPSS["VPSS · 视频预处理"]
+    VPSS --> VO["VO · HDMI 预览"]
+    VPSS --> VENC["VENC · H.265 编码"]
+    
+```
 主窗口启动时分配视频缓冲池，配置传感器和 VI 管线，再将 VPSS 通道同时绑定到显示和编码模块。编码分支采用固定码率（CBR）和 SmartP 图像组模式。GUI 的参数调节直接作用于正在使用的 ISP 管线。
 
 | 界面入口 | 功能与控制原理 |
