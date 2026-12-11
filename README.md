@@ -27,15 +27,6 @@ hi3516camera/
 应用依赖的海思 SDK 由使用者另行准备，所需目录见第 5 节。
 
 ## 3. 功能模块与控制原理
-
-```mermaid
-flowchart LR
-    Camera["GC2053"] -->|MIPI| VI["VI / ISP · 采集与图像处理"]
-    VI -->|在线模式| VPSS["VPSS · 视频预处理"]
-    VPSS --> VO["VO · HDMI 预览"]
-    VPSS --> VENC["VENC · H.265 编码"]
-    Panel["Image 调参面板"] -->|读写 Pipe 0 属性| VI
-```
 ```mermaid
 flowchart LR
     Camera["GC2053"] -->|MIPI| VI["VI / ISP · 采集与图像处理"]
