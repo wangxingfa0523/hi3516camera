@@ -1,0 +1,23 @@
+# External board SDK
+/sdk/
+/common/
+/include/
+/lib/
+
+# qmake and Qt Creator output
+/build*/
+/MyProject
+*.pro.user*
+.qmake.stash
+Makefile
+Makefile.*
+*.o
+moc_*.cpp
+moc_predefs.h
+ui_*.h
+qrc_*.cpp
+
+# Local captures and configuration
+*.h264
+*.h265
+.env
