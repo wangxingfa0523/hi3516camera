@@ -78,27 +78,4 @@ sdk/
 └── lib/        # libmpi、libisp、传感器及工程引用的其他链接库
 ```
 
-### 构建与运行
 
-在 Linux 开发机上加载板卡工具链环境，确认 `qmake -v` 对应目标 Qt。使用外部 SDK 时，从仓库根目录执行以下命令，将示例路径替换为本机实际路径。
-
-```sh
-mkdir -p build
-cd build
-qmake ../MyProject.pro "HISI_SDK_ROOT=/path/to/hi3516cv500-sdk"
-make -j2
-```
-
-如果 SDK 已放在仓库的 `sdk/` 下，qmake 命令可简写为 `qmake ../MyProject.pro`。生成的可执行文件为 `build/MyProject`。
-
-将 `MyProject` 部署到已加载 MPP 驱动、传感器驱动和配套运行库的开发板，接上 GC2053 和 HDMI 显示器。将应用作为 Qt 4 窗口服务器启动时，在开发板上运行以下命令。仅在使用 UDP 发送功能时需要设置接收方 IP。
-
-```sh
-# 将示例 IP 替换为 UDP 接收端的实际地址
-export HI3516_UDP_PEER=192.0.2.10
-./MyProject -qws
-```
-
-本次在 x86_64 Linux 上用 Qt 5.15.13 检查了 qmake 工程和 8 个界面文件，并编译了不依赖 QWS 的 8 个应用源文件。完整 ARM 链接、HDMI 输出和实机采集仍需在配套环境验证。
-
-本仓库公开 Qt 应用源码，暂未指定开源许可证。海思 SDK 的示例、头文件和库由各自的许可条款约束。
